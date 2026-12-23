@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le dernier code</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6e9ee;--card:#fffafc;--ink:#3b1028;--accent:#a3195b;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#24091a;--card:#35112a;--ink:#fbe8f1;--accent:#ff8fc0;--on:#2a0a1b;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Figtree,system-ui,sans-serif;display:grid;place-items:center;padding:1.25rem;text-align:center}
+main{width:100%;max-width:24rem;background:var(--card);border-radius:8rem 8rem 1rem 1rem;padding:4rem 1.5rem 2rem;border:2px solid var(--accent)}
+section[hidden]{display:none}
+h1{font:600 1.7rem/1.25 Fraunces,Georgia,serif;margin:0 0 1.5rem}
+textarea,button{width:100%;font:inherit;font-size:1.1rem;padding:.85rem;border-radius:.6rem;border:2px solid var(--accent)}
+textarea{background:transparent;color:var(--ink);text-align:center;margin-bottom:.75rem}
+button{background:var(--accent);color:var(--on);font-weight:600;cursor:pointer}
+p{margin:.75rem 0 0;min-height:1.5em;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<section id="s1">
+<h1>Entre le code</h1>
+<form><textarea aria-label="Code" rows="7" placeholder="Code"></textarea><button>Valider</button><p role="alert"></p></form>
+</section>
+<section id="s2" hidden>
+<h1>Voici ton code</h1>
+<h1>chien</h1>
+<p><a href="https://julienl07.github.io/Quiz/" target="_blank" rel="noopener" style="color:inherit;overflow-wrap:anywhere">https://julienl07.github.io/Quiz/</a></p>
+</section>
+</main>
+<script>
+const clean=v=>v.normalize('NFD').toLowerCase().replace(/[^a-z]/g,'');
+const code=clean('JE T AIME LOLA MEME SI JE LE DIS RAREMENT TU COMPTES ENORMEMENT POUR MOI JE SUIS HEUREUX DE T AVOIR RENCONTREE TU M AS FAIT GRANDIR ET RIRE JE VEUX AVANCER AVEC TOI POUR LA VIE');
+function distance(a,b){
+  let row=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){
+    const next=[i];
+    for(let j=1;j<=b.length;j++)next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));
+    row=next;
+  }
+  return row[b.length];
+}
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault();
+  const v=clean(e.target.querySelector('textarea').value);
+  if(v.length<400&&distance(v,code)<=code.length*.15){
+    document.getElementById('s1').hidden=true;
+    document.getElementById('s2').hidden=false;
+  } else e.target.querySelector('p').textContent='Ce n’est pas ça, essaie encore.';
+};
+</script>
+</body>
+</html>
